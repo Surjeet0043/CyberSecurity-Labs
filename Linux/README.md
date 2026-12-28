@@ -92,10 +92,6 @@ Learning Linux
 - Creating and managing directories.
 
 
-## Disclaimer
-> All practical activities are performed in my own authorized lab environment.
-
-
 ---
 
 
@@ -114,7 +110,7 @@ Learn basic Linux file and directory management commands.
 ## Commands Practiced
 | Command | Purpose |
 |---------|---------|
-| ` ls -l` | List files with detailed information |
+| `ls -l` | List files with detailed information |
 | `cp` | Copy files |
 | `mv` | Move or rename files |
 | `rm` | Remove files |
@@ -134,28 +130,28 @@ Learn basic Linux file and directory management commands.
 ## Observations
 ```
 1. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
-   └─$ touch file1 file2 file3
+   └─$ touch file1.txt file2.txt file3.txt
 
 ┌──(surjeet㉿kali)-[~/Desktop/Linux]
 └─$ ls -l
 total 8
 drwxrwxr-x 2 surjeet surjeet 4096 Dec 28 10:42 demo-dir
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file1
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file2
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file3
+-rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file1.txt
+-rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file2.txt
+-rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file3.txt
 -rw-rw-r-- 1 surjeet surjeet   24 Dec 28 11:32 hello.txt
 
 2. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
-   └─$ cp file1 backup.txt
+   └─$ cp file1.txt backup.txt
 
 3. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
-   └─$ mv file2 renamed.txt
+   └─$ mv file2.txt renamed.txt
 
 4. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ mkdir documents
 
 5. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
-   └─$ mv file3 documents/
+   └─$ mv file3.txt documents/
 
 6. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ rm backup.txt
@@ -165,8 +161,8 @@ drwxrwxr-x 2 surjeet surjeet 4096 Dec 28 10:42 demo-dir
    .
    ├── demo-dir
    ├── documents
-   │   └── file3
-   ├── file1
+   │   └── file3.txt
+   ├── file1.txt
    ├── hello.txt
    └── renamed.txt
 ```
