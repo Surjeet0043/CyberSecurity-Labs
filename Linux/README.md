@@ -81,7 +81,8 @@ Linux kali 7.3.7+kali.3-amd64 #1 SMP PREEMPT_DYNAMIC Kali 7.3.7-1kali4 (2026-12-
 ┌──(surjeet㉿kali)-[~/Desktop/Linux]
 └─$ mkdir demo-dir && cd demo-dir
 ┌──(surjeet㉿kali)-[~/Desktop/Linux/demo-dir]
-└─$ 
+└─$ pwd
+/home/surjeet/Desktop/Linux/demo-dir
 ```
 
 ## Key Learnings
