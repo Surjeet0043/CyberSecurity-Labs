@@ -40,8 +40,8 @@ Learn basic Linux navigation and file inspection commands.
    └─$ pwd
    /home/surjeet/Desktop/Linux
 
-┌──(surjeet㉿kali)-[~/Desktop/Linux]
-└─$ touch hello.txt
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ touch hello.txt
 
 2. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ ls -la
@@ -50,19 +50,20 @@ Learn basic Linux navigation and file inspection commands.
    drwxr-xr-x 10 surjeet surjeet 4096 Dec 28 10:39 ..
    -rw-rw-r--  1 surjeet surjeet    0 Dec 28 10:42 hello.txt
 
-┌──(surjeet㉿kali)-[~/Desktop/Linux]
-└─$ echo "Hello Everyone!" > hello.txt
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ echo "Hello Everyone!" > hello.txt
 
-┌──(surjeet㉿kali)-[~/Desktop/Linux]
-└─$ cat hello.txt 
-Hello Everyone!
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ cat hello.txt 
+   Hello Everyone!
 
-┌──(surjeet㉿kali)-[~/Desktop/Linux]
-└─$ echo Learning Linux >> hello.txt
-┌──(surjeet㉿kali)-[~/Desktop/Linux]
-└─$ cat hello.txt                                                                                                   
-Hello Everyone!
-Learning Linux
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ echo Learning Linux >> hello.txt
+   
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ cat hello.txt                                                                                                   
+   Hello Everyone!
+   Learning Linux
 
 3. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ whoami
@@ -76,11 +77,12 @@ Learning Linux
    └─$ file /etc/passwd
    /etc/passwd: ASCII text
 
-┌──(surjeet㉿kali)-[~/Desktop/Linux]
-└─$ mkdir demo-dir && cd demo-dir
-┌──(surjeet㉿kali)-[~/Desktop/Linux/demo-dir]
-└─$ pwd
-/home/surjeet/Desktop/Linux/demo-dir
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ mkdir demo-dir && cd demo-dir
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux/demo-dir]
+   └─$ pwd
+   /home/surjeet/Desktop/Linux/demo-dir
 ```
 
 
@@ -91,13 +93,7 @@ Learning Linux
 - Creating empty files.
 - Creating and managing directories.
 
-
-## Disclaimer
-> All practical activities are performed in my own authorized lab environment.
-
-
 ---
-
 
 # Linux Fundamentals - Lab 02
 
@@ -114,7 +110,7 @@ Learn basic Linux file and directory management commands.
 ## Commands Practiced
 | Command | Purpose |
 |---------|---------|
-| ` ls -l` | List files with detailed information |
+| `ls -l` | List files with detailed information and permissions |
 | `cp` | Copy files |
 | `mv` | Move or rename files |
 | `rm` | Remove files |
@@ -134,28 +130,28 @@ Learn basic Linux file and directory management commands.
 ## Observations
 ```
 1. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
-   └─$ touch file1 file2 file3
+   └─$ touch file1.txt file2.txt file3.txt
 
-┌──(surjeet㉿kali)-[~/Desktop/Linux]
-└─$ ls -l
-total 8
-drwxrwxr-x 2 surjeet surjeet 4096 Dec 28 10:42 demo-dir
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file1
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file2
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file3
--rw-rw-r-- 1 surjeet surjeet   24 Dec 28 11:32 hello.txt
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ ls -l
+   total 8
+   drwxrwxr-x 2 surjeet surjeet 4096 Dec 28 10:42 demo-dir
+   -rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file1.txt
+   -rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file2.txt
+   -rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file3.txt
+   -rw-rw-r-- 1 surjeet surjeet   24 Dec 28 11:32 hello.txt
 
 2. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
-   └─$ cp file1 backup.txt
+   └─$ cp file1.txt backup.txt
 
 3. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
-   └─$ mv file2 renamed.txt
+   └─$ mv file2.txt renamed.txt
 
 4. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ mkdir documents
 
 5. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
-   └─$ mv file3 documents/
+   └─$ mv file3.txt documents/
 
 6. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ rm backup.txt
@@ -165,8 +161,8 @@ drwxrwxr-x 2 surjeet surjeet 4096 Dec 28 10:42 demo-dir
    .
    ├── demo-dir
    ├── documents
-   │   └── file3
-   ├── file1
+   │   └── file3.txt
+   ├── file1.txt
    ├── hello.txt
    └── renamed.txt
 ```
@@ -177,6 +173,128 @@ drwxrwxr-x 2 surjeet surjeet 4096 Dec 28 10:42 demo-dir
 - Copying and renaming files.
 - Moving files between directories.
 - Removing files safely.
+
+---
+
+# Linux Fundamentals - Lab 03
+
+
+## Objective
+Understand Linux file permissions and learn how to manage read, write, and execute permissions.
+
+
+## Environment
+- OS: Kali Linux
+- Shell: Bash
+
+
+## Commands Practiced
+| Command | Purpose |
+|---------|---------|
+| `chmod` | Change file and directory permissions |
+| `chown` | Change file or directory ownership |
+| `chgrp` | Change group ownership |
+| `stat` | Display detailed file or directory information |
+| `id` | Display user and group IDs |
+| `groups` | Display groups of the current user |
+| `umask` | Display or set default permission mask |
+
+
+## Permission Types
+| Permission | Symbol | Numeric Value | Purpose |
+|------------|--------|---------------|---------|
+| `Read ` | r | 4 | Read file contents |
+| `Write` | w | 2 | Modify file contents |
+| `Execute` | x | 1 | Execute a file |
+| `No Permission` | - | 0 | No access |
+
+
+## Permission Categories
+- u - Owner/User
+- g - Group
+- o - Others
+
+
+## Practical Tasks
+1. Create a test file.
+2. Check existing file permissions using ls -l.
+3. Grant execute permission using chmod.
+4. Remove execute permission.
+5. Set numeric permissions such as 644 and 755.
+6. Display detailed ownership information using stat.
+7. Check current user and group information using id and groups.
+8. Create a test group and change file group ownership using chgrp.
+9. Change file ownership using chown.
+10. Understand default permissions usign umask.
+
+
+## Observations
+1. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ touch test
+
+2. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ ls -l
+   total 0
+   -rw-rw-r-- 1 surjeet surjeet 0 Dec 29 15:26 test.txt
+
+3. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ chmod +x test.txt
+
+4. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ chmod -x test.txt
+
+5. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ chmod 644 test.txt
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ chmod 755 test.txt
+
+6. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ stat test.txt
+     File: test.txt
+     Size: 0               Blocks: 0          IO Block: 4096   regular empty file
+   Device: 8,1     Inode: 3150353     Links: 1
+   Access: (0755/-rwxr-xr-x)  Uid: ( 1000/ surjeet)   Gid: ( 1000/ surjeet)
+   Access: 2026-12-29 15:29:27.141277271 +0530
+   Modify: 2026-12-29 15:29:27.141277271 +0530
+   Change: 2026-12-29 15:33:16.203172671 +0530
+   Birth: 2026-12-29 15:29:27.141277271 +0530
+
+7. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ id                                                                                                              
+   uid=1000(surjeet) gid=1000(surjeet) groups=1000(surjeet),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev),103(scanner),116(bluetooth),121(lpadmin),124   (wireshark),130(kaboxer)
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ groups                                                                                                          
+   surjeet adm dialout cdrom floppy sudo audio dip video plugdev users netdev scanner bluetooth lpadmin wireshark kaboxer
+
+8. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ sudo groupadd test                                                                                              
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ sudo chgrp test test.txt
+
+9. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ sudo chown root test.txt
+
+10. ┌──(surjeet㉿kali)-[~/Desktop/Linux]     #### Check current umask
+   └─$ umask
+   0002
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]         #### Check current umask in Symbolic format
+   └─$ umask -S
+   u=rwx,g=rwx,o=rx
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]         #### Change umask
+   └─$ umask 0027
+
+
+## Key Learnings
+- Understanding Linux permission types.
+- Understanding user, group, and others.
+- Changing permissions using chmod, chown and chgrp.
+- Reading symbolic and numeric permission values.
+- Understanding basic Linux access control.
 
 
 ## Disclaimer
