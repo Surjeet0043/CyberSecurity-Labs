@@ -59,7 +59,7 @@ Learn basic Linux navigation and file inspection commands.
 
    ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ echo Learning Linux >> hello.txt
-   
+
    ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ cat hello.txt                                                                                                   
    Hello Everyone!
@@ -93,10 +93,6 @@ Learn basic Linux navigation and file inspection commands.
 - Creating empty files.
 - Creating and managing directories.
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 9e912eb02df94dbd9e83b10b739758d4a48a0f4d
 ---
 
 # Linux Fundamentals - Lab 02
@@ -114,11 +110,8 @@ Learn basic Linux file and directory management commands.
 ## Commands Practiced
 | Command | Purpose |
 |---------|---------|
-<<<<<<< HEAD
 | `ls -l` | List files with detailed information and permissions |
-=======
 | `ls -l` | List files with detailed information |
->>>>>>> 9e912eb02df94dbd9e83b10b739758d4a48a0f4d
 | `cp` | Copy files |
 | `mv` | Move or rename files |
 | `rm` | Remove files |
@@ -140,7 +133,6 @@ Learn basic Linux file and directory management commands.
 1. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ touch file1.txt file2.txt file3.txt
 
-<<<<<<< HEAD
    ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ ls -l
    total 8
@@ -149,16 +141,15 @@ Learn basic Linux file and directory management commands.
    -rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file2.txt
    -rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file3.txt
    -rw-rw-r-- 1 surjeet surjeet   24 Dec 28 11:32 hello.txt
-=======
-┌──(surjeet㉿kali)-[~/Desktop/Linux]
-└─$ ls -l
-total 8
-drwxrwxr-x 2 surjeet surjeet 4096 Dec 28 10:42 demo-dir
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file1.txt
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file2.txt
--rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file3.txt
--rw-rw-r-- 1 surjeet surjeet   24 Dec 28 11:32 hello.txt
->>>>>>> 9e912eb02df94dbd9e83b10b739758d4a48a0f4d
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ ls -l
+   total 8
+   drwxrwxr-x 2 surjeet surjeet 4096 Dec 28 10:42 demo-dir
+   -rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file1.txt
+   -rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file2.txt
+   -rw-rw-r-- 1 surjeet surjeet    0 Dec 28 15:45 file3.txt
+   -rw-rw-r-- 1 surjeet surjeet   24 Dec 28 11:32 hello.txt
 
 2. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ cp file1.txt backup.txt
