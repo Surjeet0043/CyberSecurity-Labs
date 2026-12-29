@@ -289,7 +289,7 @@ Understand Linux file permissions and learn how to manage read, write, and execu
 
 10. ┌──(surjeet㉿kali)-[~/Desktop/Linux]     #### Check current umask
     └─$ umask
-  0002
+    0002
 
    ┌──(surjeet㉿kali)-[~/Desktop/Linux]         #### Check current umask in Symbolic format
    └─$ umask -S
