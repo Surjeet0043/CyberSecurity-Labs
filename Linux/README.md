@@ -288,8 +288,8 @@ Understand Linux file permissions and learn how to manage read, write, and execu
    └─$ sudo chown root test.txt
 
 10. ┌──(surjeet㉿kali)-[~/Desktop/Linux]     #### Check current umask
-   └─$ umask
-   0002
+    └─$ umask
+  0002
 
    ┌──(surjeet㉿kali)-[~/Desktop/Linux]         #### Check current umask in Symbolic format
    └─$ umask -S
