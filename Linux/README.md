@@ -239,6 +239,7 @@ Understand Linux file permissions and learn how to manage read, write, and execu
 
 
 ## Observations
+```
 1. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ touch test
 
@@ -297,6 +298,7 @@ Understand Linux file permissions and learn how to manage read, write, and execu
 
    ┌──(surjeet㉿kali)-[~/Desktop/Linux]         #### Change umask
    └─$ umask 0027
+```
 
 
 ## Key Learnings
