@@ -111,7 +111,6 @@ Learn basic Linux file and directory management commands.
 | Command | Purpose |
 |---------|---------|
 | `ls -l` | List files with detailed information and permissions |
-| `ls -l` | List files with detailed information |
 | `cp` | Copy files |
 | `mv` | Move or rename files |
 | `rm` | Remove files |
