@@ -111,7 +111,6 @@ Learn basic Linux file and directory management commands.
 | Command | Purpose |
 |---------|---------|
 | `ls -l` | List files with detailed information and permissions |
-| `ls -l` | List files with detailed information |
 | `cp` | Copy files |
 | `mv` | Move or rename files |
 | `rm` | Remove files |
@@ -119,7 +118,7 @@ Learn basic Linux file and directory management commands.
 
 
 ## Practical Tasks
-1. Create three empty files using touch.
+1. Create three empty files using `touch`.
 2. Create a copy of file1.txt named backup.txt.
 3. Rename file2.txt to renamed.txt.
 4. Create a directory named documents.
@@ -227,18 +226,19 @@ Understand Linux file permissions and learn how to manage read, write, and execu
 
 ## Practical Tasks
 1. Create a test file.
-2. Check existing file permissions using ls -l.
-3. Grant execute permission using chmod.
+2. Check existing file permissions using `ls -l`.
+3. Grant execute permission using `chmod`.
 4. Remove execute permission.
 5. Set numeric permissions such as 644 and 755.
-6. Display detailed ownership information using stat.
-7. Check current user and group information using id and groups.
-8. Create a test group and change file group ownership using chgrp.
-9. Change file ownership using chown.
-10. Understand default permissions usign umask.
+6. Display detailed ownership information using `stat`.
+7. Check current user and group information using `id` and `groups`.
+8. Create a test group and change file group ownership using `chgrp`.
+9. Change file ownership using `chown`.
+10. Understand default permissions usign `umask`.
 
 
 ## Observations
+```
 1. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
    └─$ touch test
 
@@ -297,6 +297,7 @@ Understand Linux file permissions and learn how to manage read, write, and execu
 
    ┌──(surjeet㉿kali)-[~/Desktop/Linux]         #### Change umask
    └─$ umask 0027
+```
 
 
 ## Key Learnings
@@ -305,6 +306,169 @@ Understand Linux file permissions and learn how to manage read, write, and execu
 - Changing permissions using chmod, chown and chgrp.
 - Reading symbolic and numeric permission values.
 - Understanding basic Linux access control.
+
+---
+
+# Linux Fundamentals - Lab 04
+
+
+## Objective
+Understand Linux process management and learn how to monitor, identify, control, and manage running process.
+
+
+## Environment
+- OS: Kali Linux
+- Shell: Bash
+
+
+## Commands Practiced
+| Command | Purpose |
+|---------|---------|
+| `ps` | Display running processes |
+| `top` | Monitor running processes in real time |
+| `htop` | Interactive process monitoring |
+| `pgrep` | Find process IDs by name |
+| `kill` | Send signals to a process |
+| `killall` | Send signals to processes by name |
+| `jobs` | Display background and suspended jobs |
+| `bg` | Resume a suspended job in the background |
+| `fg` | Bring a background job to the foreground |
+| `nice` | Start a process with a specified priority|
+| `renice` | Change the priority of a running process |
+
+| Nice Value | Priority |
+|------------|----------|
+| `-20` | Highest priority |
+| `0` | Default priority |
+| `19` | Lowest priority |
+
+
+## Practical Tasks
+1. Display running processes using `ps`.
+2. View detailed process information using `ps aux`.
+3. Monitor processes using `top` and `htop`.
+4. Find process IDs using `pgrep`.
+5. Send Signals to processes using `kill`.
+6. Manage processes by name using `killall`.
+7. Create and manage background jobs using `jobs`,`bg` and `fg`.
+8. Start processes with different priorities using `nice`.
+9. Modify process priorities using `renice`.
+10. Verify process status and terminate practice processes safely.
+
+
+## Observations
+```
+1. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ ps
+       PID TTY          TIME CMD
+      2608 pts/0    00:00:00 bash
+      3382 pts/0    00:00:00 ps
+
+2. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ ps aux
+   USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+   root           1  0.9  0.4  28088 17104 ?        Ss   14:06   0:00 /sbin/init splash
+   root           2  0.0  0.0      0     0 ?        S    14:06   0:00 [kthreadd]
+   surjeet     1301  0.1  0.3  19796 13524 ?        Ss   14:07   0:00 /usr/lib/systemd/systemd --user
+
+3. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ top
+   top - 14:10:00 up 3 min,  1 user,  load average: 0.19, 0.30, 0.14
+   Tasks: 329 total, 1 running, 328 sleep, 0 d-sleep, 0 stopped, 0 zombie
+   %Cpu(s):  1.2 us,  1.3 sy,  0.0 ni, 97.3 id,  0.0 wa,  0.0 hi,  0.2 si,  0.0 st 
+   MiB Mem :   3879.8 total,   1047.8 used,   2832.0 avail,   1457.3 buff/cache     
+   MiB Swap:   3169.0 total,      0.0 used,   3169.0 free.    1609.9 free Mem 
+
+       PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND                                      
+      1821 surjeet   20   0  376096  46368  36756 S   0.7   1.2   0:00.69 vmtoolsd                                     
+        16 root      20   0       0      0      0 I   0.3   0.0   0:00.04 rcu_preempt
+
+4. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ pgrep -a bash
+   2608 /bin/bash
+
+5. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ sleep 300 &      #### create a practice process, & = background the process
+   [1] 7572
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ pgrep -a sleep         #### Find the process ID
+   7572 sleep 300
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ kill 7572
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ pgrep -a sleep
+   [1]+  Terminated                 sleep 300
+
+6. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ sleep 300 &
+   [1] 9981
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ sleep 400 &
+   [2] 10014
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ killall sleep
+   [1]-  Terminated                 sleep 300
+   [2]+  Terminated                 sleep 400
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ pgrep -a sleep
+
+7. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ sleep 300
+   ^Z    #### ctrl+z temporarily suspend
+   [1]+  Stopped                    sleep 300
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ jobs
+   [1]+  Stopped                    sleep 300
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ bg
+   [1]+ sleep 300 &
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ jobs
+   [1]+  Running                    sleep 300 &
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ fg
+   sleep 300
+   ^C    #### ctrl+c Terminate process
+
+8. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ nice -n 10 sleep 300 &       #### New process start
+   [1] 13103
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ ps -o pid,ni,pri,comm -p 13103        #### Verify Nice value
+       PID  NI PRI COMMAND
+     13103  10   9 sleep
+
+9. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ renice 15 -p 13103        #### Change priority of existing process
+   13103 (process ID) old priority 10, new priority 15
+
+   ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+   └─$ ps -o pid,ni,pri,comm -p 13103        # Verify Value change or not
+       PID  NI PRI COMMAND
+     13103  15   4 sleep
+
+10. ┌──(surjeet㉿kali)-[~/Desktop/Linux]
+    └─$ kill 13103         #### Practice process terminate
+```
+
+
+## Key Learnings
+- Understand Linux processes.
+- Monitoring CPU and memory usage.
+- Identifying and controlling processes.
+- Managing foreground and background jobs.
+- Understanding process signals and priorities.
 
 
 ## Disclaimer
